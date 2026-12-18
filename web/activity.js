@@ -42,6 +42,9 @@
   }
   function paint() {
     const label = streak(activity.count);
+    const fill = Math.min(activity.count / 7, 1);
+    $("#fire-level").style.clipPath =
+      `inset(${((22 - 20 * fill) / 24) * 100}% 0 0)`;
     $("#streak span").textContent = label;
     $("#streak").classList.toggle("enabled", activity.enabled);
     $("#streak").title = title + (activity.enabled ? " · " + activity.at : "");

@@ -49,6 +49,8 @@ Examples cover several distributions. Advanced package and recovery lessons focu
 
 ## Daily streak and reminders
 
+The flame fills over seven consecutive days and stays full as your streak grows. Finish all 42 chapters to see the celebration and open your certificates. The animation respects reduced motion settings.
+
 Select the flame above Progress to see your current and longest streaks. Each local calendar day counts once when you visit or return. A missed day resets the current streak. The record stays in this browser or app profile.
 
 Choose a time, enable daily reminders and save. Notifications require permission and an open app or tab. Background tabs may delay delivery. Without permission the reminder appears inside the app. For reminders after quitting, download the `.ics` event and import it into your calendar. The calendar schedule is independent; edit or remove it there to avoid duplicate alerts.

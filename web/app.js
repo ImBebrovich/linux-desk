@@ -56,8 +56,26 @@ function button(text, fn, cls) {
   b.onclick = fn;
   return b;
 }
-function link(title, id, cls) {
+function arrow(direction) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", `arrow ${direction}`);
+  svg.setAttribute("viewBox", "0 0 20 20");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(svg.namespaceURI, "path");
+  path.setAttribute(
+    "d",
+    direction === "chevron" ? "M7 4.5 12.5 10 7 15.5" : "M3 10h14M11 4l6 6-6 6",
+  );
+  svg.append(path);
+  return svg;
+}
+function link(title, id, cls, direction) {
   const a = el("a", title, cls);
+  if (direction) {
+    a.classList.add("step-link");
+    if (direction === "back") a.prepend(arrow(direction));
+    else a.append(arrow(direction));
+  }
   a.href = "#" + id;
   a.onclick = () => document.body.classList.remove("open");
   if (id === current) a.setAttribute("aria-current", "page");
@@ -67,17 +85,28 @@ const number = (n) => String(n).padStart(2, "0");
 const index = chapters.map((c) =>
   JSON.stringify([c.title, c.lessons]).toLowerCase(),
 );
-function sidebar() {
+function sidebar(justCompleted) {
   const nav = $("nav"),
     query = $("#search").value.toLowerCase().trim();
   nav.replaceChildren();
   levels.forEach((name, level) => {
     const group = el("details");
-    group.append(el("summary", name));
+    const summary = el("summary", name);
+    summary.prepend(arrow("chevron"));
+    group.append(summary);
     chapters.forEach((c, i) => {
       if (Math.floor(i / 14) !== level || !index[i].includes(query)) return;
       const a = link(c.title, c.id);
-      a.prepend(el("span", done.has(c.id) ? "✓" : number(i + 1)));
+      const marker = el("span");
+      if (done.has(c.id)) {
+        marker.append($("#checkmark").content.cloneNode(true));
+        marker.classList.toggle("earned", c.id === justCompleted);
+        a.setAttribute(
+          "aria-label",
+          c.title + ", " + t("Пройдено|Completed|Completado|Ukończono"),
+        );
+      } else marker.textContent = number(i + 1);
+      a.prepend(marker);
       group.append(a);
       if (
         query ||
@@ -213,6 +242,47 @@ function block(b) {
     b.warn ? "warn" : b.tip ? "tip" : "",
   );
 }
+function celebrate() {
+  const dialog = $("#graduation"),
+    seal = $("#seal");
+  seal.replaceChildren($("#checkmark").content.cloneNode(true));
+  $("#finish-title").textContent = t(
+    "Курс пройден!|Course complete!|¡Curso completado!|Kurs ukończony!",
+  );
+  $("#finish-text").textContent = t(
+    "Все 42 главы пройдены. Три диплома уже можно распечатать.|All 42 chapters complete. Your three certificates are ready to print.|Has completado los 42 capítulos. Ya puedes imprimir tus tres diplomas.|Wszystkie 42 rozdziały ukończone. Możesz wydrukować trzy dyplomy.",
+  );
+  $("#finish-close").textContent = t("Закрыть|Close|Cerrar|Zamknij");
+  $("#finish-close").onclick = () => dialog.close();
+  $("#diplomas").textContent = t(
+    "К дипломам|View certificates|Ver diplomas|Zobacz dyplomy",
+  );
+  $("#diplomas").onclick = () => {
+    dialog.close();
+    location.hash = "progress";
+  };
+  dialog.showModal();
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (let i = 0; i < 24; i++) {
+    const piece = el("i");
+    seal.append(piece);
+    const angle = (i * Math.PI) / 12;
+    const x = Math.cos(angle) * (i % 2 ? 88 : 126),
+      y = Math.sin(angle) * 64;
+    const burst = piece.animate(
+      [
+        { opacity: 0, transform: "translate(0,0)" },
+        { opacity: 1, offset: 0.2 },
+        {
+          opacity: 0,
+          transform: `translate(${x}px,${y}px) rotate(${i * 49}deg)`,
+        },
+      ],
+      { duration: 900, delay: 300 + (i % 3) * 60, easing: "ease-out" },
+    );
+    burst.onfinish = () => piece.remove();
+  }
+}
 function quiz(c) {
   const form = el("section", null, "quiz");
   form.append(el("h2", ui.quiz));
@@ -237,10 +307,12 @@ function quiz(c) {
           if (!ok) return;
           group.disabled = true;
           if (++correct === c.quiz.length) {
+            const first = !done.has(c.id);
             done.add(c.id);
             save();
-            sidebar();
-            toast(`${report}: ${done.size} / 42`);
+            sidebar(first ? c.id : null);
+            if (first && chapters.every((ch) => done.has(ch.id))) celebrate();
+            else toast(`${report}: ${done.size} / 42`);
           }
         }),
       );
@@ -309,7 +381,12 @@ function render() {
         );
       else
         page.append(
-          link(ui.continue + " →", group.find((c) => !done.has(c.id)).id),
+          link(
+            ui.continue,
+            group.find((c) => !done.has(c.id)).id,
+            null,
+            "forward",
+          ),
         );
     });
     const student = el("input");
@@ -350,15 +427,16 @@ function render() {
       );
     for (const lesson of c.lessons)
       page.append(el("h2", lesson.title), ...lesson.blocks.map(block));
-    if (n === 0) page.append(link(`${lab}  →`, "practice", "primary"));
+    if (n === 0) page.append(link(lab, "practice", "primary", "forward"));
     page.append(quiz(c));
     const footer = el("footer");
-    if (n) footer.append(link("← " + ui.prev, chapters[n - 1].id));
+    if (n) footer.append(link(ui.prev, chapters[n - 1].id, null, "back"));
     footer.append(
       link(
-        (n === 41 ? report : ui.next) + " →",
+        n === 41 ? report : ui.next,
         chapters[n + 1]?.id || "progress",
         "primary",
+        "forward",
       ),
     );
     page.append(footer);

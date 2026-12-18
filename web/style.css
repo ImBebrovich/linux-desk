@@ -83,6 +83,14 @@ svg {
 #streak:hover {
   background: var(--active);
 }
+#streak #flame {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.5;
+}
+#fire-level {
+  clip-path: inset(100% 0 0);
+}
 #record {
   color: var(--accent);
   font-weight: 600;
@@ -357,6 +365,131 @@ nav {
 summary {
   padding: 12px 12px 8px;
   font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+.arrow {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+.arrow.back {
+  transform: rotate(180deg);
+}
+details[open] .chevron {
+  transform: rotate(90deg);
+}
+summary:hover .chevron {
+  color: var(--accent);
+}
+.step-link:is(a) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.step-link:not(.primary):hover {
+  text-decoration: underline;
+}
+.checkmark {
+  display: block;
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+  flex: none;
+}
+nav a span {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 18px;
+}
+nav .checkmark {
+  margin-top: 1px;
+}
+#graduation {
+  text-align: center;
+  padding: 32px 24px;
+}
+#graduation footer {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+#seal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 8px auto 24px;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--active);
+}
+#seal .checkmark {
+  width: 72px;
+  height: 72px;
+  z-index: 1;
+}
+#seal i {
+  position: absolute;
+  width: 5px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+#seal i:nth-child(3n) {
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #fire-level {
+    transition: clip-path 0.65s ease-out;
+  }
+  .chevron {
+    transition: transform 0.18s ease-out;
+  }
+  .earned .checkmark,
+  .missions .done .checkmark,
+  #graduation[open] #seal {
+    animation: stamp 0.32s ease-out;
+  }
+  #graduation[open] .checkmark path {
+    stroke-dasharray: 1;
+    animation: trace 0.42s 0.18s ease-out both;
+  }
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  70% {
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 nav a {
   display: flex;
@@ -643,8 +776,16 @@ footer {
   color: var(--accent);
 }
 .missions .done:before {
-  content: "✓";
-  color: var(--accent);
+  content: none;
+}
+.missions .checkmark {
+  display: none;
+  position: absolute;
+  left: 11px;
+  top: 10px;
+}
+.missions .done .checkmark {
+  display: block;
 }
 .missions code {
   white-space: normal;

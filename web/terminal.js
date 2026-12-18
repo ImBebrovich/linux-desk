@@ -613,6 +613,7 @@ window.PracticeShell = (() => {
     texts.forEach((t) => {
       const li = document.createElement("li");
       li.innerHTML = t;
+      li.prepend(document.querySelector("#checkmark").content.cloneNode(true));
       ol.append(li);
     });
     box.append(ol);

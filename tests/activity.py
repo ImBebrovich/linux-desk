@@ -46,4 +46,26 @@ with sync_playwright() as pw:
     assert page.inner_text('#streak') == '1 день подряд'
     assert 'Рекорд: 2' in page.inner_text('#record')
     assert not page.is_checked('#daily')
+    page.click('#dismiss')
+    page.emulate_media(reduced_motion='reduce')
+    levels = []
+    for _ in range(8):
+        levels.append(page.eval_on_selector('#fire-level', 'el=>parseFloat(el.style.clipPath.slice(6))'))
+        page.clock.fast_forward(86400000)
+        page.keyboard.press('Escape')
+    assert all(a > b for a,b in zip(levels[:6],levels[1:7]))
+    assert levels[6] == levels[7]
+    page.evaluate('''() => {
+        for (const c of chapters.slice(1)) done.add(c.id);
+        save();render();
+    }''')
+    page.get_by_role('button',name='APT',exact=True).click()
+    assert page.is_visible('#graduation')
+    assert page.locator('#seal i').count() == 0
+    page.click('#diplomas')
+    page.wait_for_url('**#progress')
+    assert page.locator('nav .checkmark').count() == 42
+    page.click('.brand')
+    page.get_by_role('button',name='APT',exact=True).click()
+    assert not page.is_visible('#graduation')
     browser.close()
