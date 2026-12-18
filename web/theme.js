@@ -1,7 +1,7 @@
 "use strict";
 (() => {
   const root = document.documentElement;
-  const dialog = $("dialog");
+  const dialog = $("#appearanceTitle").closest("dialog");
   const system = matchMedia("(prefers-color-scheme: dark)");
   const fontOptions = {
     ui: ["Manrope", "Inter", "Source Serif 4", "system"],

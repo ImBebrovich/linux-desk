@@ -26,6 +26,8 @@
   box-sizing: border-box;
 }
 body {
+  -webkit-user-select: none;
+  user-select: none;
   margin: 0;
   color: var(--ink);
   background: var(--paper);
@@ -33,6 +35,82 @@ body {
     16px/1.6 var(--ui-font, system-ui),
     sans-serif;
   overflow: hidden;
+}
+input,
+textarea,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+a,
+img,
+svg {
+  -webkit-user-drag: none;
+}
+#streak,
+.schedule,
+.schedule label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#streak {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+  padding: 12px 20px;
+  text-align: left;
+  font-weight: 600;
+}
+#streak span {
+  flex: 1;
+}
+#streak svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#streak svg:first-child,
+#streak.enabled svg:last-child {
+  color: var(--accent);
+  fill: var(--active);
+}
+#streak:hover {
+  background: var(--active);
+}
+#record {
+  color: var(--accent);
+  font-weight: 600;
+}
+.schedule {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.schedule input {
+  accent-color: var(--accent);
+  margin: 0;
+}
+#daily {
+  width: 18px;
+  height: 18px;
+}
+#test-alert {
+  margin-top: 12px;
+}
+#reminders hr,
+#reminders footer {
+  margin-top: 20px;
+}
+#reminders footer {
+  justify-content: flex-end;
+}
+#offline {
+  font-size: 14px;
 }
 header,
 footer,

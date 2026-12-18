@@ -24,7 +24,8 @@ app.whenReady().then(() => {
     if (!icon.isEmpty()) win.setIcon(icon);
   });
   win.webContents.session.setPermissionRequestHandler(
-    (_, permission, respond) => respond(false),
+    (contents, permission, respond) =>
+      respond(contents === win.webContents && permission === "notifications"),
   );
   win.webContents.on("will-navigate", (event) => event.preventDefault());
   win.webContents.setWindowOpenHandler(({ url }) => {

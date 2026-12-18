@@ -4,7 +4,7 @@ An independent adaptation by ImBebrovich. The simulator, shortcut tables and mul
 
 Changes in this version: new interface and desktop host, edited lessons, new distribution examples, renamed and modified simulator tasks and virtual files, and portable packaging. No upstream artwork is included. This project is independent of the original authors.
 
-Source and build instructions: https://github.com/ImBebrovich/linux-desk/tree/v0.3.0
+Source and build instructions: https://github.com/ImBebrovich/linux-desk/tree/v0.4.0
 
 Manrope, Inter, Source Serif 4, JetBrains Mono and Fira Code are distributed via Fontsource under the SIL Open Font License 1.1. Individual copyright notices and licenses accompany each family in the fonts directory.
 

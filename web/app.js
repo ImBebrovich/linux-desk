@@ -1,4 +1,5 @@
 "use strict";
+document.addEventListener("dragstart", (event) => event.preventDefault());
 const $ = (s) => document.querySelector(s);
 const main = $("main");
 const languages = ["ru", "en", "es", "pl"];
@@ -193,7 +194,12 @@ function block(b) {
             await navigator.clipboard.writeText(b.cmd);
             toast("✓ " + ui.copy);
           } catch {
-            window.getSelection().selectAllChildren(pre);
+            const field = el("textarea");
+            field.value = b.cmd;
+            field.readOnly = true;
+            pre.replaceWith(field);
+            field.select();
+            field.onblur = () => field.replaceWith(pre);
             toast("Ctrl + C");
           }
         }),

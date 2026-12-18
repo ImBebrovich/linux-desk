@@ -20,11 +20,12 @@
     <script defer src="terminal.js"></script>
     <script defer src="app.js"></script>
     <script defer src="theme.js"></script>
+    <script defer src="activity.js"></script>
   </head>
   <body>
     <header>
       <button id="menu" aria-label="Menu">☰</button>
-      <a class="brand" href="#hello"
+      <a class="brand" href="#hello" aria-label="Linux Desk"
         ><img src="icon.png" width="30" height="30" alt="" />Linux Desk</a
       >
       <button id="practice"></button><button id="keys"></button>
@@ -68,9 +69,40 @@
       <small id="invalid" role="alert"></small>
       <footer id="actions"></footer>
     </dialog>
+    <dialog id="reminders" aria-labelledby="reminder-title">
+      <h2 id="reminder-title"></h2>
+      <p id="record"></p>
+      <div class="schedule">
+        <label><input type="checkbox" id="daily" /><span></span></label>
+        <input id="at" type="time" required />
+      </div>
+      <small id="availability"></small>
+      <button id="test-alert"></button>
+      <small id="result" role="status"></small>
+      <hr />
+      <p id="offline"></p>
+      <button id="calendar"></button>
+      <footer>
+        <button id="dismiss"></button
+        ><button class="primary" id="store"></button>
+      </footer>
+    </dialog>
     <aside>
       <input id="search" type="search" />
       <nav></nav>
+      <button id="streak" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 22c-5 0-8-3.4-8-8 0-2.6 1.3-5 3-6.5 0 2.7 1.1 4 2.5 4.5C12 9.3 13 6 12 2c5 3 8 7.3 8 12 0 4.6-3 8-8 8Z"
+          />
+        </svg>
+        <span></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M5 10a7 7 0 0 1 14 0c0 4 1 5 2 7H3c1-2 2-3 2-7M10 20a2.5 2.5 0 0 0 4 0"
+          />
+        </svg>
+      </button>
       <section id="progress"></section>
     </aside>
     <main tabindex="-1"></main>

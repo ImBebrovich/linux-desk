@@ -47,6 +47,12 @@ Create a file, read it back, install a package and try again from scratch. Every
 
 Examples cover several distributions. Advanced package and recovery lessons focus on Arch Linux. Commands copied into a real terminal **can change your system**. Check paths, backups and distribution documentation first.
 
+## Daily streak and reminders
+
+Select the flame above Progress to see your current and longest streaks. Each local calendar day counts once when you visit or return. A missed day resets the current streak. The record stays in this browser or app profile.
+
+Choose a time, enable daily reminders and save. Notifications require permission and an open app or tab. Background tabs may delay delivery. Without permission the reminder appears inside the app. For reminders after quitting, download the `.ics` event and import it into your calendar. The calendar schedule is independent; edit or remove it there to avoid duplicate alerts.
+
 ## Custom themes
 
 Choose Manrope, Inter, Source Serif 4 or the system font for the interface. Pick JetBrains Mono, Fira Code or the system monospace font for commands. Fonts are bundled for offline use. The logo, browser tab and theme controls follow the accent color.
