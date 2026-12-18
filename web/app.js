@@ -370,16 +370,6 @@ function render() {
     page.append(tabs, practice(current === "practice" ? "basics" : "packages"));
   } else if (current === "progress") {
     heading(report, `${done.size} / 42`);
-    const previews = el("div", null, "preview-links");
-    for (const [id, label] of [
-      ["fire", t("Как растёт огонёк|Preview streak|Ver racha|Zobacz serię")],
-      ["finish", t("Посмотреть финал|Preview finale|Ver final|Zobacz finał")],
-    ]) {
-      const a = el("a", label);
-      a.href = "?preview=" + id;
-      previews.append(a);
-    }
-    page.append(previews);
     levels.forEach((name, n) => {
       const group = chapters.slice(n * 14, n * 14 + 14),
         count = group.filter((c) => done.has(c.id)).length;
