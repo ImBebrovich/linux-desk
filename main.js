@@ -1,4 +1,4 @@
-const { app, BrowserWindow, shell } = require("electron");
+const { app, BrowserWindow, shell, nativeImage } = require("electron");
 const path = require("node:path");
 
 app.whenReady().then(() => {
@@ -15,6 +15,14 @@ app.whenReady().then(() => {
     },
   });
   win.removeMenu();
+  win.webContents.on("page-favicon-updated", (_, urls) => {
+    const src = urls.find(
+      (url) => url.startsWith("data:image/png;base64,") && url.length < 65536,
+    );
+    if (!src) return;
+    const icon = nativeImage.createFromDataURL(src);
+    if (!icon.isEmpty()) win.setIcon(icon);
+  });
   win.webContents.session.setPermissionRequestHandler(
     (_, permission, respond) => respond(false),
   );

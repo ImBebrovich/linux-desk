@@ -6,6 +6,8 @@
 
 [English](README.md) | **Русский**
 
+**[Открыть Linux Desk в браузере](https://imbebrovich.github.io/linux-desk/)**
+
 [![CI](https://img.shields.io/github/actions/workflow/status/ImBebrovich/linux-desk/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/ImBebrovich/linux-desk/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/ImBebrovich/linux-desk?style=flat-square)](https://github.com/ImBebrovich/linux-desk/releases)
 [![Linux](https://img.shields.io/badge/Linux-x64%20%7C%20ARM64-215D47?style=flat-square&logo=linux&logoColor=white)](#скачать)
@@ -47,12 +49,14 @@
 
 ## Своя тема
 
+Для интерфейса можно выбрать Manrope, Inter, Source Serif 4 или системный шрифт. Для команд и терминала отдельно доступны JetBrains Mono, Fira Code и системный моноширинный шрифт. Все шрифты работают офлайн. Логотип, значок вкладки и кнопки оформления используют акцентный цвет темы.
+
 Солнце и луна в шапке переключают светлую и тёмную темы. В меню **Оформление** выбери «Система», чтобы следовать настройкам устройства, или «Своя», чтобы настроить фон и акцент. Изменения видны сразу. Нажми «Применить» для сохранения или Esc для отмены. Если акцент плохо читается, приложение подберёт контрастный оттенок.
 
 Кнопки «Импорт» и «Экспорт» позволяют перенести палитру между устройствами. Пример файла `theme.json`:
 
 ```json
-{ "paper": "#171923", "accent": "#ffbd73" }
+{ "paper": "#171923", "accent": "#ffbd73", "fonts": { "ui": "Inter", "mono": "Fira Code" } }
 ```
 
 ## Разработка

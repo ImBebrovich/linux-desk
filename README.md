@@ -6,6 +6,8 @@
 
 **English** | [Русский](README.ru.md)
 
+**[Open Linux Desk in your browser](https://imbebrovich.github.io/linux-desk/)**
+
 [![CI](https://img.shields.io/github/actions/workflow/status/ImBebrovich/linux-desk/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/ImBebrovich/linux-desk/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/ImBebrovich/linux-desk?style=flat-square)](https://github.com/ImBebrovich/linux-desk/releases)
 [![Linux](https://img.shields.io/badge/Linux-x64%20%7C%20ARM64-215D47?style=flat-square&logo=linux&logoColor=white)](#download)
@@ -47,10 +49,12 @@ Examples cover several distributions. Advanced package and recovery lessons focu
 
 ## Custom themes
 
+Choose Manrope, Inter, Source Serif 4 or the system font for the interface. Pick JetBrains Mono, Fira Code or the system monospace font for commands. Fonts are bundled for offline use. The logo, browser tab and theme controls follow the accent color.
+
 Use the sun or moon in the toolbar to switch modes. Open **Appearance** and choose **System** to follow your device, or **Custom** to pick background and accent colors. Preview changes live, then apply or press Esc to cancel. The accent shade adjusts for contrast. Import and export a palette as a `theme.json` file:
 
 ```json
-{ "paper": "#171923", "accent": "#ffbd73" }
+{ "paper": "#171923", "accent": "#ffbd73", "fonts": { "ui": "Inter", "mono": "Fira Code" } }
 ```
 
 ## Development

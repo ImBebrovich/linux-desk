@@ -3,6 +3,76 @@
   const root = document.documentElement;
   const dialog = $("dialog");
   const system = matchMedia("(prefers-color-scheme: dark)");
+  const fontOptions = {
+    ui: ["Manrope", "Inter", "Source Serif 4", "system"],
+    mono: ["JetBrains Mono", "Fira Code", "system"],
+  };
+  const fontLabels = {
+    ui: t("Интерфейс|Interface|Interfaz|Interfejs"),
+    mono: t(
+      "Терминал и код|Terminal and code|Terminal y código|Terminal i kod",
+    ),
+  };
+  function setFonts(fonts) {
+    for (const [key, options] of Object.entries(fontOptions)) {
+      const name = options.includes(fonts?.[key]) ? fonts[key] : options[0];
+      const fallback = key === "ui" ? "system-ui" : "monospace";
+      root.style.setProperty(
+        `--${key}-font`,
+        name === "system" ? fallback : `"${name} Variable", ${fallback}`,
+      );
+      $("#" + key).value = name;
+    }
+  }
+  const chosenFonts = () => ({ ui: $("#ui").value, mono: $("#mono").value });
+  for (const [key, options] of Object.entries(fontOptions)) {
+    const label = el("label", fontLabels[key]);
+    const select = el("select");
+    select.id = key;
+    for (const name of options)
+      select.add(
+        new Option(
+          name === "system" ? t("Системный|System|Sistema|Systemowy") : name,
+          name,
+        ),
+      );
+    select.onchange = () => setFonts(chosenFonts());
+    label.append(select);
+    $("#fonts").append(label);
+  }
+  const sample = el(
+    "p",
+    t(
+      "Файлы и права доступа|Files and permissions|Archivos y permisos|Pliki i uprawnienia",
+    ),
+  );
+  sample.append(el("code", "$ ls -la ~/Documents"));
+  $("#fonts").append(sample);
+  // Use the same high-resolution mark in the toolbar, tab and desktop window.
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 128;
+  function updateIcon({ accent, paper }) {
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, 128, 128);
+    ctx.fillStyle = accent;
+    ctx.beginPath();
+    ctx.roundRect(0, 0, 128, 128, 26);
+    ctx.fill();
+    ctx.strokeStyle = paper;
+    ctx.lineWidth = 11;
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(29, 36);
+    ctx.lineTo(57, 64);
+    ctx.lineTo(29, 92);
+    ctx.moveTo(66, 92);
+    ctx.lineTo(99, 92);
+    ctx.stroke();
+    const src = canvas.toDataURL();
+    $(".brand img").src = src;
+    $("link[rel=icon]").href = src;
+  }
   const presets = {
     light: { paper: "#ffffff", accent: "#176045" },
     dark: { paper: "#191b1d", accent: "#93d9b4" },
@@ -84,6 +154,7 @@
     const resolved = resolve(selection);
     const colors = palette(resolved === "custom" ? custom : presets[resolved]);
     const dark = luminance(colors.paper) < 0.179;
+    updateIcon(colors);
     root.dataset.theme = dark ? "dark" : "light";
     for (const [key, value] of Object.entries(colors))
       root.style.setProperty("--" + key, value);
@@ -98,7 +169,10 @@
     $("#theme").setAttribute("aria-label", label);
     return colors;
   }
-  const restore = () => apply(activeMode(), original());
+  const restore = () => {
+    setFonts(state.fonts);
+    apply(activeMode(), original());
+  };
   const title = t("Оформление|Appearance|Apariencia|Wygląd");
   $("#appearanceTitle").textContent =
     $("#customize span").textContent =
@@ -180,6 +254,7 @@
       const data = JSON.parse(await file.text());
       if (!isPalette(data)) throw Error();
       draft = { paper: data.paper, accent: data.accent };
+      if (data.fonts) setFonts(data.fonts);
       preview("custom");
     } catch {
       $("#invalid").textContent = t(
@@ -195,6 +270,7 @@
       const data = Object.fromEntries(
         controls.map((c) => [c.key, c.picker.value]),
       );
+      data.fonts = chosenFonts();
       a.href = URL.createObjectURL(
         new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
       );
@@ -206,6 +282,7 @@
     t("Применить|Apply|Aplicar|Zastosuj"),
     () => {
       state.theme = mode;
+      state.fonts = chosenFonts();
       if (mode === "custom") state.palette = draft;
       save();
       dialog.close();

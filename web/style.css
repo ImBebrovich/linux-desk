@@ -30,7 +30,7 @@ body {
   color: var(--ink);
   background: var(--paper);
   font:
-    16px/1.6 system-ui,
+    16px/1.6 var(--ui-font, system-ui),
     sans-serif;
   overflow: hidden;
 }
@@ -124,6 +124,7 @@ header button {
   border-radius: 0 8px 8px 0;
 }
 .appearance svg {
+  color: var(--accent);
   width: 20px;
   height: 20px;
   fill: none;
@@ -135,6 +136,42 @@ header button {
 #theme svg {
   width: 24px;
   height: 24px;
+}
+#fonts {
+  margin: 20px 0;
+  display: grid;
+  gap: 12px;
+}
+#fonts label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#fonts select {
+  width: 184px;
+  max-width: 100%;
+}
+#mono {
+  font-family: var(--mono-font, monospace);
+}
+#fonts p {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--side);
+  font-size: 16px;
+}
+#fonts code {
+  display: block;
+  padding: 0;
+  border: none;
+  color: var(--accent);
+}
+dialog {
+  max-height: 92dvh;
+  overflow: auto;
 }
 [data-theme="dark"] .moon,
 [data-theme="light"] .sun {
@@ -184,7 +221,7 @@ dialog h2 {
 #colors input {
   width: 100px;
   height: 40px;
-  font: 14px monospace;
+  font: 14px var(--mono-font, monospace);
 }
 #colors input[type="color"] {
   padding: 2px;
@@ -253,7 +290,7 @@ nav a {
   color: var(--ink);
 }
 nav span {
-  font: 12px/1.65 monospace;
+  font: 12px/1.65 var(--mono-font, monospace);
   color: var(--muted);
   min-width: 16px;
 }
@@ -293,7 +330,7 @@ article {
   overflow-wrap: anywhere;
 }
 .meta {
-  font: 14px/1.5 monospace;
+  font: 14px/1.5 var(--mono-font, monospace);
   color: var(--muted);
   white-space: pre-wrap;
 }
@@ -336,9 +373,9 @@ kbd,
 pre,
 .term {
   font:
-    14px/1.6 "Cascadia Mono",
-    "DejaVu Sans Mono",
+    14px/1.6 var(--mono-font, monospace),
     monospace;
+  font-variant-ligatures: none;
 }
 code,
 kbd {
@@ -520,7 +557,7 @@ footer {
   left: 8px;
   width: 24px;
   text-align: center;
-  font: 13px/22px monospace;
+  font: 13px/22px var(--mono-font, monospace);
   color: var(--muted);
 }
 .missions .now:before {
@@ -564,7 +601,7 @@ footer {
   cursor: text;
 }
 .top {
-  font: 13px system-ui;
+  font: 13px var(--mono-font, monospace);
   color: #b9c9cc;
   padding: 11px 0;
   border-bottom: 1px solid #354047;
@@ -734,7 +771,17 @@ output {
     background: var(--side);
   }
   .brand img {
-    display: none;
+    width: 24px;
+    height: 24px;
+  }
+  #lang {
+    max-width: 88px;
+  }
+}
+@media (max-width: 375px) {
+  .brand {
+    font-size: 0;
+    gap: 0;
   }
 }
 @media print {

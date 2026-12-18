@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'"
     />
     <title>Linux Desk</title>
+    <link rel="stylesheet" href="fonts/fonts.css" />
     <link rel="stylesheet" href="style.css" />
     <link rel="icon" href="icon.png" />
     <script defer src="courses.js"></script>
@@ -42,7 +43,9 @@
             />
           </svg>
           <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 13A9 9 0 0 1 11 3a8 8 0 0 0 10 10Z" />
+            <path
+              d="M20.8 14.1A9.1 9.1 0 0 1 9.9 3.2 9.1 9.1 0 1 0 20.8 14.1Z"
+            />
           </svg>
         </button>
         <button id="customize" aria-haspopup="dialog">
@@ -59,6 +62,7 @@
       <div id="modes"></div>
       <div id="colors"></div>
       <small id="contrast"></small>
+      <div id="fonts"></div>
       <div id="files"></div>
       <input type="file" id="upload" accept=".json,application/json" hidden />
       <small id="invalid" role="alert"></small>
