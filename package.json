@@ -1,0 +1,14 @@
+{
+  "name": "linux-desk",
+  "productName": "Linux Desk",
+  "version": "0.1.0",
+  "license": "GPL-3.0-only",
+  "main": "main.js",
+  "scripts": {
+    "test": "node tests/check.js",
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "45.8.2"
+  }
+}

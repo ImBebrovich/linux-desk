@@ -1,0 +1,9 @@
+# Linux Desk · 2026-12-18
+
+An independent adaptation by ImBebrovich. The simulator, shortcut tables and multilingual lessons are derived from [FurrOS contributors' academy](https://github.com/FurrOS-linux/FurrOS/tree/0d1c7719db8d1e24ad90655b137fe7861d2a4f10/src/academy/web), under the GNU GPL version 3. See [LICENSE](LICENSE).
+
+Changes in this version: new interface and desktop host, edited lessons, new distribution examples, renamed and modified simulator tasks and virtual files, and portable packaging. No upstream artwork is included. This project is independent of the original authors.
+
+Source and build instructions: https://github.com/ImBebrovich/linux-desk/tree/v0.1.0
+
+Desktop archives include Electron 45.8.2 and its third-party components. Their license files are in the archive root. Runtime sources: https://github.com/electron/electron/tree/v45.8.2

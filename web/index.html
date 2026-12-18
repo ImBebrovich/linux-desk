@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Linux Desk</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="icon.png" />
+    <script defer src="courses.js"></script>
+    <script defer src="ru.js"></script>
+    <script defer src="en.js"></script>
+    <script defer src="es.js"></script>
+    <script defer src="pl.js"></script>
+    <script defer src="keys.js"></script>
+    <script defer src="terminal.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <button id="menu" aria-label="Menu">☰</button>
+      <a class="brand" href="#hello"
+        ><img src="icon.png" width="30" height="30" alt="" />Linux Desk</a
+      >
+      <button id="practice"></button><button id="keys"></button>
+      <select id="lang">
+        <option value="ru">Русский</option>
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="pl">Polski</option>
+      </select>
+      <button id="theme">◐</button>
+    </header>
+    <aside>
+      <input id="search" type="search" />
+      <nav></nav>
+      <section id="progress"></section>
+    </aside>
+    <main tabindex="-1"></main>
+    <output role="status" hidden></output>
+  </body>
+</html>
