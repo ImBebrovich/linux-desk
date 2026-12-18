@@ -255,6 +255,12 @@ function render() {
   save();
   sidebar();
   const page = el("article");
+  page.classList.toggle(
+    "lab",
+    current === "practice" || current === "packages-lab",
+  );
+  $("#practice").classList.toggle("selected", page.classList.contains("lab"));
+  $("#keys").classList.toggle("selected", current === "keys");
   main.replaceChildren(page);
   const heading = (meta, title) =>
     page.append(el("div", meta, "meta"), el("h1", title));
@@ -262,7 +268,7 @@ function render() {
     heading("Linux Desk", ui.keysTitle);
     page.append(keys());
   } else if (current === "practice" || current === "packages-lab") {
-    heading(lab, term.title);
+    page.append(el("h1", term.title));
     const tabs = el("div", null, "tabs");
     tabs.append(
       link(chapters[2].title, "practice"),
@@ -327,7 +333,6 @@ function render() {
       `${levels[Math.floor(n / 14)]}   /   ${ui.chapter} ${number(n + 1)}`,
       c.title,
     );
-    if (n === 0) page.append(link(`${lab}  →`, "practice", "primary"));
     if (n >= 4)
       page.append(
         el(
@@ -339,6 +344,7 @@ function render() {
       );
     for (const lesson of c.lessons)
       page.append(el("h2", lesson.title), ...lesson.blocks.map(block));
+    if (n === 0) page.append(link(`${lab}  →`, "practice", "primary"));
     page.append(quiz(c));
     const footer = el("footer");
     if (n) footer.append(link("← " + ui.prev, chapters[n - 1].id));
@@ -366,15 +372,6 @@ $("#lang").onchange = (e) => {
   state.lang = e.target.value;
   save();
   location.reload();
-};
-$("#theme").title = t("Сменить тему|Toggle theme|Cambiar tema|Zmień motyw");
-document.documentElement.dataset.theme =
-  state.theme ||
-  (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-$("#theme").onclick = () => {
-  state.theme = document.documentElement.dataset.theme =
-    document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  save();
 };
 $("#menu").onclick = () => document.body.classList.toggle("open");
 $("#practice").textContent = lab;

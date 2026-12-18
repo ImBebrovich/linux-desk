@@ -14,6 +14,7 @@ jobs:
         with:
           node-version: 24
       - run: node --check web/app.js
+      - run: node --check web/theme.js
       - run: node --check main.js
       - run: node tests/check.js
       - run: python build.py web

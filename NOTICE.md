@@ -4,6 +4,8 @@ An independent adaptation by ImBebrovich. The simulator, shortcut tables and mul
 
 Changes in this version: new interface and desktop host, edited lessons, new distribution examples, renamed and modified simulator tasks and virtual files, and portable packaging. No upstream artwork is included. This project is independent of the original authors.
 
-Source and build instructions: https://github.com/ImBebrovich/linux-desk/tree/v0.1.0
+Source and build instructions: https://github.com/ImBebrovich/linux-desk/tree/v0.2.0
+
+Interface review guided by [Unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 
 Desktop archives include Electron 45.8.2 and its third-party components. Their license files are in the archive root. Runtime sources: https://github.com/electron/electron/tree/v45.8.2

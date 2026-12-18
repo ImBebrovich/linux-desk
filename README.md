@@ -45,6 +45,14 @@ Create a file, read it back, install a package and try again from scratch. Every
 
 Examples cover several distributions. Advanced package and recovery lessons focus on Arch Linux. Commands copied into a real terminal **can change your system**. Check paths, backups and distribution documentation first.
 
+## Custom themes
+
+Use the sun or moon in the toolbar to switch modes. Open **Appearance** and choose **System** to follow your device, or **Custom** to pick background and accent colors. Preview changes live, then apply or press Esc to cancel. The accent shade adjusts for contrast. Import and export a palette as a `theme.json` file:
+
+```json
+{ "paper": "#171923", "accent": "#ffbd73" }
+```
+
 ## Development
 
 Open `web/index.html` directly, or use Node.js 24 and Python 3.10+:

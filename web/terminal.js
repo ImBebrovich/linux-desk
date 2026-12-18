@@ -510,8 +510,6 @@ window.PracticeShell = (() => {
         if (st.mission >= checks.length) {
           print(T.allDone, "c-ok");
           toast(T.allDone);
-        } else {
-          toast(`${st.mission} / ${checks.length}`);
         }
       }
       paint();
@@ -597,7 +595,7 @@ window.PracticeShell = (() => {
 
     const root = document.createElement("div");
     root.className = "term";
-    root.innerHTML = `<div class="top">${T.title}</div>
+    root.innerHTML = `<div class="top">student@lab : ~</div>
       <div class="out" role="log" aria-live="polite"></div>
       <div class="line"><span class="ps1"></span><input aria-label="${T.inputLabel}" autocomplete="off" spellcheck="false"></div>`;
     const out = root.querySelector(".out");
@@ -607,6 +605,9 @@ window.PracticeShell = (() => {
     const box = document.createElement("div");
     box.className = "card";
     box.innerHTML = `<b>${T.missionsTitle}</b>`;
+    const progress = document.createElement("small");
+    progress.setAttribute("role", "status");
+    box.append(progress);
     const ol = document.createElement("ol");
     ol.className = "missions";
     texts.forEach((t) => {
@@ -617,10 +618,11 @@ window.PracticeShell = (() => {
     box.append(ol);
     const reset = document.createElement("button");
     reset.className = "btn";
-    reset.textContent = "↺ " + T.reset;
+    reset.textContent = T.reset;
     box.append(reset);
 
     const wrap = document.createElement("div");
+    wrap.className = "workspace";
     wrap.append(box, root);
 
     function esc(s) {
@@ -644,6 +646,9 @@ window.PracticeShell = (() => {
         out.textContent = "";
       },
       (prompt, pending, mission) => {
+        progress.textContent = `${mission} / ${texts.length}`;
+        if (!pending)
+          root.querySelector(".top").textContent = prompt.slice(0, -2);
         ps1.textContent = prompt;
         input.placeholder = pending ? "demo" : "";
         [...ol.children].forEach((li, i) => {
