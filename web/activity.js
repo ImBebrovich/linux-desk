@@ -40,11 +40,96 @@
       `${n} ${unit} подряд|${n}-day streak|${n} ${n === 1 ? "día seguido" : "días seguidos"}|${n} ${n === 1 ? "dzień" : "dni"} z rzędu`,
     );
   }
-  function paint() {
-    const label = streak(activity.count);
-    const fill = Math.min(activity.count / 7, 1);
+  function fillFlame(count) {
+    const fill = Math.min(count / 7, 1);
     $("#fire-level").style.clipPath =
       `inset(${((22 - 20 * fill) / 24) * 100}% 0 0)`;
+  }
+  if (demo) {
+    document.body.classList.add("demo");
+    const page = el("article");
+    main.append(page);
+    const tabs = el("div", null, "tabs");
+    for (const [id, name] of [
+      ["fire", t("Огонёк|Streak|Racha|Seria")],
+      ["finish", t("Финал|Finale|Final|Finał")],
+    ]) {
+      const a = el("a", name);
+      a.href = "?preview=" + id;
+      if (previewMode === id) a.setAttribute("aria-current", "page");
+      tabs.append(a);
+    }
+    const back = el(
+      "a",
+      t("Вернуться к курсу|Back to course|Volver al curso|Wróć do kursu"),
+    );
+    back.href = "./index.html";
+    page.append(
+      tabs,
+      el(
+        "small",
+        t(
+          "Предпросмотр · Серия и прогресс не меняются|Preview · Streak and progress stay unchanged|Vista previa · Sin cambios en la racha ni el progreso|Podgląd · Seria i postęp bez zmian",
+        ),
+      ),
+    );
+    if (previewMode === "fire") {
+      const flame = $("#flame"),
+        label = el("h1"),
+        days = el("div", null, "days");
+      let tick;
+      function show(n) {
+        fillFlame(n);
+        label.textContent = streak(n);
+        [...days.children].forEach((b, i) =>
+          b.setAttribute("aria-pressed", String(i + 1 === n)),
+        );
+      }
+      for (let n = 1; n <= 7; n++)
+        days.append(
+          button(String(n), () => {
+            clearInterval(tick);
+            show(n);
+          }),
+        );
+      function play() {
+        clearInterval(tick);
+        let n = 1;
+        show(n);
+        tick = setInterval(() => {
+          show(++n);
+          if (n === 7) clearInterval(tick);
+        }, 950);
+      }
+      page.append(
+        flame,
+        label,
+        days,
+        button(
+          t("Показать 7 дней|Play 7 days|Ver 7 días|Pokaż 7 dni"),
+          play,
+          "primary",
+        ),
+      );
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) show(1);
+      else play();
+    } else {
+      page.append(
+        el("h1", t("Финал курса|Course finale|Final del curso|Finał kursu")),
+        button(
+          t("Посмотреть ещё раз|Watch again|Ver de nuevo|Zobacz ponownie"),
+          () => celebrate(true),
+          "primary",
+        ),
+      );
+      celebrate(true);
+    }
+    page.append(back);
+    return;
+  }
+  function paint() {
+    const label = streak(activity.count);
+    fillFlame(activity.count);
     $("#streak span").textContent = label;
     $("#streak").classList.toggle("enabled", activity.enabled);
     $("#streak").title = title + (activity.enabled ? " · " + activity.at : "");

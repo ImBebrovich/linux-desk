@@ -2,6 +2,8 @@
 document.addEventListener("dragstart", (event) => event.preventDefault());
 const $ = (s) => document.querySelector(s);
 const main = $("main");
+const previewMode = new URLSearchParams(location.search).get("preview");
+const demo = ["fire", "finish"].includes(previewMode);
 const languages = ["ru", "en", "es", "pl"];
 let state = {};
 try {
@@ -22,6 +24,7 @@ const report = t("Прогресс|Progress|Progreso|Postęp");
 const done = new Set(state.done);
 let current, timer;
 function save() {
+  if (demo) return;
   state.done = [...done];
   try {
     localStorage.setItem("desk-v1", JSON.stringify(state));
@@ -242,7 +245,7 @@ function block(b) {
     b.warn ? "warn" : b.tip ? "tip" : "",
   );
 }
-function celebrate() {
+function celebrate(preview = false) {
   const dialog = $("#graduation"),
     seal = $("#seal");
   seal.replaceChildren($("#checkmark").content.cloneNode(true));
@@ -261,6 +264,17 @@ function celebrate() {
     dialog.close();
     location.hash = "progress";
   };
+  if (preview) {
+    $("#finish-text").textContent = t(
+      "Демонстрация финала. Прогресс не изменён.|Finale preview. Your progress is unchanged.|Vista previa del final. Tu progreso no cambia.|Podgląd finału. Postęp bez zmian.",
+    );
+    $("#diplomas").textContent = t("Повторить|Replay|Repetir|Powtórz");
+    $("#diplomas").onclick = () => {
+      dialog.close();
+      void dialog.offsetWidth;
+      celebrate(true);
+    };
+  }
   dialog.showModal();
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   for (let i = 0; i < 24; i++) {
@@ -322,6 +336,7 @@ function quiz(c) {
   return form;
 }
 function render() {
+  if (demo) return;
   document.body.classList.remove("open");
   const id = location.hash.slice(1) || state.page;
   const i = chapters.findIndex((c) => c.id === id);
@@ -355,6 +370,16 @@ function render() {
     page.append(tabs, practice(current === "practice" ? "basics" : "packages"));
   } else if (current === "progress") {
     heading(report, `${done.size} / 42`);
+    const previews = el("div", null, "preview-links");
+    for (const [id, label] of [
+      ["fire", t("Как растёт огонёк|Preview streak|Ver racha|Zobacz serię")],
+      ["finish", t("Посмотреть финал|Preview finale|Ver final|Zobacz finał")],
+    ]) {
+      const a = el("a", label);
+      a.href = "?preview=" + id;
+      previews.append(a);
+    }
+    page.append(previews);
     levels.forEach((name, n) => {
       const group = chapters.slice(n * 14, n * 14 + 14),
         count = group.filter((c) => done.has(c.id)).length;

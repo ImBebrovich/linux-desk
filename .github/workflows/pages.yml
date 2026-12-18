@@ -24,6 +24,8 @@ jobs:
           node-version: 24
       - run: node tests/check.js
       - run: cp LICENSE NOTICE.md web/
+      - name: Version scripts and styles for browser caches
+        run: sed -i -E "s/\.(css|js)\"/.\1?v=${GITHUB_SHA}\"/g" web/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
